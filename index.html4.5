@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vital — Lumina</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --black: #000000;
+            --apple-dark: #161617;
+            --apple-blue: #0071e3;
+            --gray: #86868b;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--black);
+            color: #fff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            z-index: 9999;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-content { width: 100%; max-width: 1024px; display: flex; justify-content: space-between; padding: 0 22px; }
+        nav a { color: #f5f5f7; text-decoration: none; font-size: 12px; opacity: 0.8; transition: 0.3s; }
+        nav a:hover { opacity: 1; color: var(--apple-blue); }
+
+        /* SCROLL REVEAL TEXT EFFEKT */
+        .reveal-text {
+            opacity: 0.1;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SECTIONS */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        /* HERO AREA (DIE ANIMATION) */
+        .sticky-wrapper { height: 300vh; position: relative; }
+        .sticky-content {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        h1 { font-size: clamp(50px, 10vw, 120px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
+        .slogan { font-size: 24px; color: var(--gray); font-weight: 400; }
+
+        .product-container {
+            position: relative;
+            margin-top: 50px;
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #caseImg {
+            width: 500px;
+            z-index: 2;
+            transition: transform 0.5s ease-out;
+        }
+
+        .lens {
+            position: absolute;
+            width: 120px;
+            opacity: 0;
+            z-index: 1;
+            filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.5));
+        }
+
+        /* 3D CARDS */
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(30px);
+            border-radius: 34px;
+            padding: 60px;
+            max-width: 1100px;
+            width: 90%;
+            text-align: left;
+            margin: 40px auto;
+        }
+
+        /* NAVIGATION SECTION */
+        .nav-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('navigation.png');
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+            border-radius: 40px;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            margin: 40px 0;
+        }
+
+        /* PRICING */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 50px;
+        }
+        .price-card {
+            background: var(--apple-dark);
+            padding: 40px;
+            border-radius: 28px;
+            transition: 0.4s cubic-bezier(0.2, 1, 0.2, 1);
+            border: 1px solid transparent;
+        }
+        .price-card:hover { transform: scale(1.03); border-color: var(--apple-blue); }
+        .price-val { font-size: 42px; font-weight: 600; margin: 15px 0; }
+
+        .btn {
+            background: #fff;
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #f5f5f7; transform: scale(1.05); }
+
+        footer { background: #000; padding: 100px 20px; border-top: 1px solid #333; font-size: 14px; color: var(--gray); line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <a href="#" style="font-weight: 600; font-size: 16px; opacity: 1;">Vital</a>
+            <div style="display:flex; gap: 20px;">
+                <a href="#vision">Vision</a>
+                <a href="#navigation">Navigation</a>
+                <a href="#vitalwerte">Gesundheit</a>
+                <a href="#preise">Kaufen</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sticky-wrapper">
+        <div class="sticky-content">
+            <h1 id="heroTitle">Lumina</h1>
+            <p class="slogan" id="heroSlogan">Vision,Velocity,View </p>
+             <p class="slogan" id="heroSlogan">Seh das Leben durch andere Augen.</p>
+            <div class="product-container">
+                <img src="case.png" alt="Lumina Case" id="caseImg">
+                <img src="linse.png" alt="Lumina Linse" class="lens" id="lensL">
+                <img src="linse.png" alt="Lumina Linse" class="lens" id="lensR">
+            </div>
+        </div>
+    </div>
+
+    <section id="vision">
+        <div class="glass-card reveal-text">
+            <h2 style="font-size: 56px; margin-bottom: 20px;">Hardware, die verschwindet.</h2>
+            <p style="font-size: 24px; color: var(--gray); max-width: 700px;">
+                Lumina ist ein Meisterwerk der Miniaturisierung. Ein integriertes Display direkt auf deiner Hornhaut liefert gestochen scharfe Informationen, während du die Welt weiterhin in voller Pracht wahrnimmst.
+            </p>
+        </div>
+    </section>
+
+    <section id="navigation">
+        <h2 class="reveal-text">Finde deinen Weg. Intuitiv.</h2>
+        <div class="nav-bg">
+            <div class="glass-card" style="max-width: 450px; margin-left: 0;">
+                <h3 style="font-size: 32px;">Real-World Overlay</h3>
+                <p style="margin-top: 15px;">Kein Blick mehr aufs Handy. Dein Weg wird als digitaler Pfeil direkt in deine Umgebung projiziert.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="vitalwerte">
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 50px; max-width: 1100px; text-align: left;">
+            <div style="flex: 1; min-width: 300px;" class="reveal-text">
+                <h2 style="font-size: 50px;">Dein Körper <br>spricht Augenbände.</h2>
+                <p style="color: var(--gray); font-size: 20px; margin: 20px 0;">
+                    Durch hochpräzise Sensoren messen wir deinen Glykogenwert, Blutdruck und Sehstärke – kontinuierlich und schmerzfrei.
+                </p>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <img src="vitalwerte.png" alt="Health Sensor" style="width: 100%; border-radius: 30px; box-shadow: 0 50px 100px rgba(0,0,0,0.5);">
+            </div>
+        </div>
+    </section>
+
+    <section id="preise">
+        <h2 class="reveal-text">Einfach Lumina.</h2>
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Einmalkauf</h3>
+                <div class="price-val">799€</div>
+                <p style="color: var(--gray);">Einzigartig. Wie dein Auge.</p>
+                <a href="#" class="btn">Jetzt kaufen</a>
+            </div>
+            <div class="price-card" style="background: #1d1d1f; border-color: #444;">
+                <h3>Abo Flex 36</h3>
+                <div class="price-val">25€</div>
+                <p style="color: var(--gray);">Mindestlaufzeit 36 Monate</p>
+                <a href="#" class="btn">Abonnieren</a>
+            </div>
+            <div class="price-card">
+                <h3>Abo Flex 24</h3>
+                <div class="price-val">35€</div>
+                <p style="color: var(--gray);">Mindestlaufzeit 24 Monate</p>
+                <a href="#" class="btn">Abonnieren</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="impressum">
+        <div style="max-width: 1024px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between;">
+            <div>
+                <h3 style="color:#fff;">Vital Technologies GmbH</h3>
+                <p>Hauptmarkt 25/27, 90403 Nürnberg </p>
+                <p>Geschäftsführer: Leopold Bruch</p>
+                <p>Leiter der Informationstechnologie: Theo Feldmann </p>
+                <p>Lerterin des Markenmanagements: Carolin Hahn</p>
+                <p>Leiter der Produktentwicklung: Julian Eckstein</p>
+                <p>Leiterin der Produktanalyse: Dragana Tumara</p>
+                <p>Gegründet 2026.</p>
+            </div>
+            <div style="margin-top: 20px;">
+                <p>© 2026 Vital. Vision, Velocity, View.</p>
+                <p>12 Monate Garantie | 30 Tage Rückgaberecht</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // DIE CASE-LINSE-ANIMATION
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".sticky-wrapper",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1
+            }
+        });
+
+        tl.to("#caseImg", { scale: 0.7, opacity: 0.3, duration: 1 })
+          .to("#lensL", { opacity: 1, y: -250, x: -80, scale: 1.5, duration: 2 }, "-=0.5")
+          .to("#lensR", { opacity: 1, y: -250, x: 80, scale: 1.5, duration: 2 }, "-=2");
+
+        // TEXT REVEAL EFFEKT (Einblenden beim Scrollen)
+        const revealElements = document.querySelectorAll('.reveal-text');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
